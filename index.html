@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kue Ulang Tahun Virtual — Aisha &amp; Taman Untuk Ibu</title>
+  <meta name="description" content="Kue ulang tahun virtual bergaya pixel art 16-bit untuk ulang tahun ke-12 Aisha dengan level bonus Hari Ibu (22 Desember) dari Gallant untuk Ibu." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%232D1E3E'/%3E%3Cpath d='M1 2h2v1h2V2h2v3H6v1H5v1H3V6H2V5H1z' fill='%23F46B8A'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%23FFF8EE'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <audio id="photo-song" src="lagu.mp3" loop preload="auto"></audio>
+
+  <main class="game-shell" id="game-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar" aria-label="Status Permainan">
+      <div class="hud-title-badge" id="hud-badge">
+        <span class="badge-star" aria-hidden="true">*</span>
+        <span id="hud-badge-text">AISHA LV.12</span>
+      </div>
+      <button
+        type="button"
+        id="btn-mute"
+        class="pixel-btn pixel-btn--hud"
+        aria-pressed="false"
+        aria-label="Matikan atau nyalakan suara"
+      >
+        <canvas id="mute-icon-canvas" width="14" height="14" aria-hidden="true"></canvas>
+        <span id="mute-label">SUARA</span>
+      </button>
+    </header>
+
+    <!-- Screen 1: Title + Mic Prompt -->
+    <section id="screen-title" class="screen screen--active" aria-label="Layar Judul">
+      <h1 class="pixel-heading" id="title-heading">KUE ULANG TAHUN<br />VIRTUAL</h1>
+
+      <div class="scene-frame" id="title-scene-slot">
+        <canvas id="scene-canvas" width="160" height="152" role="img" aria-label="Kado ulang tahun pixel art yang memantul"></canvas>
+      </div>
+
+      <div id="title-dialog-view" class="panel-stack">
+        <div class="rpg-box" role="status" aria-live="polite">
+          <p class="rpg-text" id="title-dialog-text"></p>
+          <span class="rpg-cursor" id="title-dialog-cursor" aria-hidden="true">▼</span>
+        </div>
+
+        <button type="button" id="btn-start" class="pixel-btn pixel-btn--primary pixel-btn--block">
+          ▶ START
+        </button>
+      </div>
+
+      <div id="mic-prompt-view" class="panel-stack" hidden>
+        <div class="rpg-box rpg-box--accent" role="dialog" aria-labelledby="mic-prompt-heading" aria-live="polite">
+          <p class="rpg-tag" id="mic-prompt-heading">IZIN MIKROFON</p>
+          <p class="rpg-text" id="mic-prompt-text"></p>
+          <span class="rpg-cursor" id="mic-prompt-cursor" aria-hidden="true">▼</span>
+        </div>
+
+        <div class="btn-stack">
+          <button type="button" id="btn-allow-mic" class="pixel-btn pixel-btn--primary pixel-btn--block">
+            ▶ IZINKAN MIKROFON
+          </button>
+          <button type="button" id="btn-skip-mic" class="pixel-btn pixel-btn--secondary pixel-btn--block">
+            KETUK LILIN SAJA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2, 3, 4: Cake, Blowing, and Celebration -->
+    <section id="screen-cake" class="screen" aria-label="Layar Kue Ulang Tahun" hidden>
+      <div class="cake-hud">
+        <div class="stat-chip" id="candle-counter-chip">
+          <span>LILIN:</span>
+          <strong id="candle-count">12/12</strong>
+        </div>
+        <div class="stat-chip stat-chip--mode" id="mode-chip">
+          <span id="mode-label">SIAP</span>
+        </div>
+      </div>
+
+      <div id="celebration-banner" class="celebration-banner" hidden>
+        <span id="celebration-banner-text">LEVEL 12 UNLOCKED!</span>
+      </div>
+
+      <div class="scene-frame" id="cake-scene-slot"></div>
+
+      <div id="calibration-meter" class="meter-box" hidden>
+        <div class="meter-header">
+          <span>KALIBRASI RUANGAN</span>
+          <span id="calibration-percent">0%</span>
+        </div>
+        <div class="pixel-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="calibration-bar">
+          <div class="pixel-bar__fill pixel-bar__fill--sky" id="calibration-fill"></div>
+        </div>
+      </div>
+
+      <div id="blow-meter" class="meter-box" hidden>
+        <div class="meter-header">
+          <span>TIUPAN</span>
+          <span id="blow-meter-status">MENDENGARKAN</span>
+        </div>
+        <div class="pixel-bar" aria-hidden="true">
+          <div class="pixel-bar__segments" id="blow-segments">
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+            <span class="seg"></span>
+          </div>
+        </div>
+        <p class="meter-hint" id="fallback-countdown">Mode ketuk aktif dalam 10 detik jika belum terdeteksi.</p>
+      </div>
+
+      <div class="rpg-box" id="cake-dialog-box" role="status" aria-live="polite">
+        <p class="rpg-text" id="cake-dialog-text"></p>
+        <span class="rpg-cursor" id="cake-dialog-cursor" aria-hidden="true">▼</span>
+      </div>
+
+      <p class="tap-hint" id="tap-hint" hidden>
+        Ketuk api lilin di kue untuk memadamkannya!
+      </p>
+
+      <button type="button" id="btn-see-surprise" class="pixel-btn pixel-btn--primary pixel-btn--block" hidden>
+        ▶ Lihat Kejutan
+      </button>
+    </section>
+
+    <!-- Screen 5: Retro TV Video -->
+    <section id="screen-video" class="screen" aria-label="Layar Video Kejutan" hidden>
+      <h2 class="pixel-heading pixel-heading--small" id="video-heading">PESAN SPESIAL<br />UNTUK AISHA</h2>
+
+      <div class="tv-wrapper">
+        <canvas id="tv-antenna-canvas" width="160" height="26" aria-hidden="true"></canvas>
+
+        <div class="tv-cabinet">
+          <div class="tv-bezel">
+            <div class="tv-screen-slot" id="tv-screen-slot">
+              <video
+                id="surprise-video"
+                src="video.mp4"
+                controls
+                playsinline
+                webkit-playsinline
+                preload="metadata"
+              ></video>
+
+              <div id="video-error-box" class="video-error" hidden>
+                <canvas id="tv-static-canvas" width="120" height="68" aria-hidden="true"></canvas>
+                <div class="video-error__overlay">
+                  <p class="video-error__title">NO SIGNAL!</p>
+                  <p class="video-error__msg">
+                    File <strong>video.mp4</strong> tidak ditemukan!
+                  </p>
+                  <button type="button" id="btn-retry-video" class="pixel-btn pixel-btn--small">
+                    ▶ MUAT ULANG
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <canvas id="tv-controls-canvas" width="160" height="22" aria-hidden="true"></canvas>
+        </div>
+      </div>
+
+      <div class="rpg-box">
+        <p class="rpg-text" id="video-dialog-text"></p>
+        <span class="rpg-cursor" id="video-dialog-cursor" aria-hidden="true">▼</span>
+      </div>
+
+      <div class="btn-stack">
+        <button type="button" id="btn-skip-video" class="pixel-btn pixel-btn--secondary pixel-btn--block">
+          LEWATI VIDEO &gt;&gt;
+        </button>
+        <button type="button" id="btn-bonus-level" class="pixel-btn pixel-btn--primary pixel-btn--block" hidden>
+          ▶ BONUS LEVEL
+        </button>
+      </div>
+    </section>
+
+    <!-- BONUS 1: Secret Intro (Dark Screen) -->
+    <section id="screen-bonus-intro" class="screen" aria-label="Pesan Rahasia" hidden>
+      <h2 class="pixel-heading pixel-heading--small" id="bonus-intro-heading">PESAN RAHASIA</h2>
+
+      <div class="scene-frame" id="bonus-intro-scene-slot"></div>
+
+      <div class="rpg-box rpg-box--accent" role="status" aria-live="polite">
+        <p class="rpg-tag">RAHASIA</p>
+        <p class="rpg-text" id="bonus-intro-text"></p>
+        <span class="rpg-cursor" id="bonus-intro-cursor" aria-hidden="true">▼</span>
+      </div>
+
+      <button type="button" id="btn-im-mom" class="pixel-btn pixel-btn--primary pixel-btn--block">
+        ▶ Aku Ibu
+      </button>
+    </section>
+
+    <!-- BONUS 2 & 3: Dusk Garden -> Night Sky Firefly Heart -->
+    <section id="screen-garden" class="screen" aria-label="Taman Untuk Ibu" hidden>
+      <h2 class="pixel-heading pixel-heading--small" id="garden-heading">TAMAN UNTUK IBU</h2>
+
+      <div class="cake-hud">
+        <div class="stat-chip">
+          <span>BUNGA:</span>
+          <strong id="flower-count">0/5</strong>
+        </div>
+        <div class="stat-chip stat-chip--mode" id="garden-mode-chip">
+          <span id="garden-mode-label">TAMAN SENJA</span>
+        </div>
+      </div>
+
+      <div class="scene-frame" id="garden-scene-slot"></div>
+
+      <div class="rpg-box" role="status" aria-live="polite">
+        <p class="rpg-text" id="garden-dialog-text"></p>
+        <span class="rpg-cursor" id="garden-dialog-cursor" aria-hidden="true">▼</span>
+      </div>
+
+      <p class="tap-hint" id="garden-hint">
+        Ketuk tanah untuk menanam bunga!
+      </p>
+
+      <button type="button" id="btn-open-letter" class="pixel-btn pixel-btn--primary pixel-btn--block" hidden>
+        ▶ Buka Surat
+      </button>
+    </section>
+
+    <!-- BONUS 4: Envelope & Letter from Gallant -->
+    <section id="screen-letter" class="screen" aria-label="Surat dari Gallant" hidden>
+      <h2 class="pixel-heading pixel-heading--small" id="letter-heading">SURAT DARI GALLANT</h2>
+
+      <div class="scene-frame scene-frame--compact" id="letter-scene-slot"></div>
+
+      <div class="rpg-box letter-box" id="letter-box" role="region" aria-label="Isi Surat dari Gallant">
+        <p class="rpg-tag" id="letter-date-tag">22 DESEMBER • HARI IBU</p>
+        <p class="rpg-text letter-text" id="letter-dialog-text"></p>
+        <span class="rpg-cursor" id="letter-dialog-cursor" aria-hidden="true">▼</span>
+      </div>
+
+      <p class="tap-hint tap-hint--subtle" id="letter-skip-hint">
+        Ketuk kotak surat untuk menampilkan semua teks
+      </p>
+
+      <button type="button" id="btn-see-photos" class="pixel-btn pixel-btn--primary pixel-btn--block">
+        ▶ Lihat Kenangan
+      </button>
+    </section>
+
+    <!-- BONUS 5: Sharp Polaroid Photos + lagu.mp3 -->
+    <section id="screen-photos" class="screen" aria-label="Foto Kenangan Bersama Ibu" hidden>
+      <h2 class="pixel-heading pixel-heading--small" id="photos-heading">KENANGAN BERSAMA IBU</h2>
+
+      <div class="polaroid-card" id="polaroid-card" role="button" tabindex="0" aria-label="Ketuk untuk lanjut ke foto berikutnya">
+        <span class="polaroid-tape polaroid-tape--left" aria-hidden="true"></span>
+        <span class="polaroid-tape polaroid-tape--right" aria-hidden="true"></span>
+
+        <div class="polaroid-window">
+          <img id="polaroid-photo" alt="Foto kenangan bersama Ibu" />
+          <div id="polaroid-fallback" class="polaroid-fallback" hidden>
+            <canvas id="polaroid-fallback-canvas" width="120" height="90" aria-hidden="true"></canvas>
+            <p class="polaroid-fallback__msg" id="polaroid-fallback-msg">File ibu1.jpg belum ada</p>
+          </div>
+        </div>
+
+        <div class="polaroid-chin">
+          <p class="polaroid-caption" id="polaroid-caption"></p>
+          <div class="polaroid-dots" id="polaroid-dots" aria-hidden="true">
+            <span class="pdot is-active"></span>
+            <span class="pdot"></span>
+            <span class="pdot"></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="tap-hint" id="photo-hint">
+        Otomatis berganti tiap 6 detik • Ketuk foto untuk lanjut
+      </p>
+
+      <div class="rpg-box rpg-box--compact" id="song-status-box" role="status" aria-live="polite">
+        <p class="rpg-text rpg-text--small" id="song-status-text"></p>
+      </div>
+
+      <button type="button" id="btn-to-bouquet" class="pixel-btn pixel-btn--primary pixel-btn--block">
+        ▶ Lanjut
+      </button>
+    </section>
+
+    <!-- BONUS 6: Bouquet, Achievement, Hug & Play Again -->
+    <section id="screen-bouquet" class="screen" aria-label="Buket Untuk Ibu" hidden>
+      <div class="celebration-banner achievement-banner" id="achievement-banner">
+        <span id="achievement-text">ACHIEVEMENT UNLOCKED: Ibu Terhebat</span>
+      </div>
+
+      <div class="scene-frame" id="bouquet-scene-slot"></div>
+
+      <div class="rpg-box rpg-box--accent" role="status" aria-live="polite">
+        <p class="rpg-text" id="bouquet-dialog-text"></p>
+        <span class="rpg-cursor" id="bouquet-dialog-cursor" aria-hidden="true">▼</span>
+      </div>
+
+      <div class="btn-stack">
+        <button type="button" id="btn-hug" class="pixel-btn pixel-btn--primary pixel-btn--block">
+          ▶ Terima pelukan
+        </button>
+        <button type="button" id="btn-play-again" class="pixel-btn pixel-btn--secondary pixel-btn--block">
+          ▶ Main Lagi
+        </button>
+      </div>
+    </section>
+
+    <footer class="game-footer">
+      <span id="footer-text">DIBUAT DENGAN PENUH KASIH • EDISI KE-12</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
