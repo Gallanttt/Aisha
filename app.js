@@ -457,9 +457,9 @@ const CONFIG = {
   }
 
   // ---------------------------------------------------------
-  // Local Song Player (lagu.mp3) with 2s Fade-In & Mobile Unlock
-  // Uses Web Audio GainNode on HTTP(S) for iOS Safari fade support,
-  // and element.volume fallback on file://
+  // Local Song Player (lagu.mp3) with Fade-In & Mobile Unlock
+  // Uses native HTMLAudioElement playback (volume + muted) for
+  // consistent behavior on both file:// and HTTPS / GitHub Pages
   // ---------------------------------------------------------
   class SongPlayer {
     constructor(audioEl, audioEngine) {
@@ -469,19 +469,29 @@ const CONFIG = {
       this.playing = false;
       this.wantsToPlay = false;
       this.suspendReasons = new Set();
-      this.playToken = 0;
-      this.gainNode = null;
-      this.sourceNode = null;
+      this.pendingGesturePlay = false;
       this.currentLevel = 0;
       this.targetLevel = 0.85;
       this.fadeRaf = null;
       this.muted = false;
 
       if (this.el) {
-        this.el.setAttribute("src", CONFIG.files.song);
+        if (this.el.getAttribute("src") !== CONFIG.files.song) {
+          this.el.setAttribute("src", CONFIG.files.song);
+        }
+        this.el.addEventListener("playing", () => {
+          this.pendingGesturePlay = false;
+          if (!this.wantsToPlay || this.suspendReasons.size > 0) {
+            try { this.el.pause(); } catch (_) {}
+            this.playing = false;
+            return;
+          }
+          this.playing = true;
+        });
         this.el.addEventListener("error", () => {
           this.available = false;
           this.playing = false;
+          this.pendingGesturePlay = false;
         });
       }
     }
@@ -491,39 +501,16 @@ const CONFIG = {
     }
 
     isAudiblyReady() {
-      return Boolean(this.isActive() && (!this.gainNode || (this.audioEngine.ctx && this.audioEngine.ctx.state === "running")));
-    }
-
-    setupWebAudioRouting() {
-      if (this.sourceNode || !this.el) return;
-      // Only attach MediaElementAudioSourceNode over HTTP(S) to avoid file:// CORS silence
-      if (!window.location.protocol.startsWith("http")) return;
-      this.audioEngine.unlock();
-      if (!this.audioEngine.ctx) return;
-      try {
-        this.sourceNode = this.audioEngine.ctx.createMediaElementSource(this.el);
-        this.gainNode = this.audioEngine.ctx.createGain();
-        this.gainNode.gain.value = 0;
-        this.sourceNode.connect(this.gainNode);
-        this.gainNode.connect(this.audioEngine.ctx.destination);
-      } catch (_) {
-        this.sourceNode = null;
-        this.gainNode = null;
-      }
+      return this.isActive();
     }
 
     applyVolume(level) {
       this.currentLevel = Math.max(0, Math.min(1, level));
-      const effective = this.muted ? 0 : this.currentLevel;
-      if (this.gainNode && this.audioEngine.ctx) {
-        this.gainNode.gain.setValueAtTime(effective, this.audioEngine.ctx.currentTime);
-        this.el.muted = false;
-      } else if (this.el) {
-        this.el.muted = this.muted;
-        try {
-          this.el.volume = effective;
-        } catch (_) {}
-      }
+      if (!this.el) return;
+      this.el.muted = this.muted;
+      try {
+        this.el.volume = this.muted ? 0 : this.currentLevel;
+      } catch (_) {}
     }
 
     setMuted(muted) {
@@ -568,9 +555,6 @@ const CONFIG = {
       }
 
       if (this.playing && !this.el.paused) {
-        if (fromGesture && this.audioEngine.ctx && this.audioEngine.ctx.state === "suspended") {
-          this.audioEngine.ctx.resume().catch(() => {});
-        }
         if (this.fadeRaf === null && this.currentLevel < this.targetLevel) {
           this.fadeTo(this.targetLevel, Math.min(400, durationMs || 400));
         }
@@ -578,27 +562,30 @@ const CONFIG = {
         return;
       }
 
-      if (fromGesture) {
-        this.setupWebAudioRouting();
-        if (this.audioEngine.ctx && this.audioEngine.ctx.state === "suspended") {
-          this.audioEngine.ctx.resume().catch(() => {});
-        }
+      // Avoid interrupting an in-flight buffered play() triggered by a preceding pointerdown/touchend
+      if (this.pendingGesturePlay && !resetTime) {
+        if (onStarted) onStarted();
+        return;
       }
 
-      this.applyVolume(0);
+      if (this.currentLevel <= 0) {
+        this.applyVolume(0);
+      }
       if (resetTime) {
         try {
           this.el.currentTime = 0;
         } catch (_) {}
       }
 
-      const token = ++this.playToken;
       let fellBack = false;
       const handleFail = () => {
-        if (fellBack || token !== this.playToken) return;
+        if (fromGesture) this.pendingGesturePlay = false;
+        if (fellBack) return;
         fellBack = true;
-        this.playing = false;
-        if (onFallback) onFallback();
+        if (this.el.paused) {
+          this.playing = false;
+          if (onFallback) onFallback();
+        }
       };
 
       const onErrOnce = () => {
@@ -607,12 +594,14 @@ const CONFIG = {
       };
       this.el.addEventListener("error", onErrOnce, { once: true });
 
+      if (fromGesture) this.pendingGesturePlay = true;
       try {
         const p = this.el.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
             this.el.removeEventListener("error", onErrOnce);
-            if (fellBack || token !== this.playToken || this.suspendReasons.size > 0) {
+            if (fromGesture) this.pendingGesturePlay = false;
+            if (!this.wantsToPlay || this.suspendReasons.size > 0) {
               try { this.el.pause(); } catch (_) {}
               this.playing = false;
               return;
@@ -625,7 +614,8 @@ const CONFIG = {
             handleFail();
           });
         } else {
-          if (token !== this.playToken || this.suspendReasons.size > 0) {
+          if (fromGesture) this.pendingGesturePlay = false;
+          if (!this.wantsToPlay || this.suspendReasons.size > 0) {
             try { this.el.pause(); } catch (_) {}
             this.playing = false;
             return;
@@ -648,7 +638,7 @@ const CONFIG = {
 
     suspend(reason, fadeOutMs = 150) {
       this.suspendReasons.add(reason);
-      this.playToken += 1;
+      this.pendingGesturePlay = false;
       this.cancelFade();
       if (!this.el) return;
       if (!this.playing || this.el.paused || fadeOutMs <= 0) {
@@ -678,7 +668,7 @@ const CONFIG = {
 
     fadeOutAndStop(durationMs = 1200) {
       this.wantsToPlay = false;
-      this.playToken += 1;
+      this.pendingGesturePlay = false;
       if (!this.playing || !this.el) {
         this.cancelFade();
         this.applyVolume(0);
@@ -2080,10 +2070,12 @@ const CONFIG = {
     }
   }
 
+  const FIRST_GESTURE_EVENTS = ["pointerdown", "touchend", "click", "keydown"];
   function handleFirstGesture(ev) {
     if (song.isAudiblyReady()) {
-      window.removeEventListener("pointerdown", handleFirstGesture, { capture: true });
-      window.removeEventListener("keydown", handleFirstGesture, { capture: true });
+      for (const evt of FIRST_GESTURE_EVENTS) {
+        window.removeEventListener(evt, handleFirstGesture, { capture: true });
+      }
       return;
     }
     if (ev.target && typeof ev.target.closest === "function" && ev.target.closest("#btn-mute")) {
@@ -2094,8 +2086,9 @@ const CONFIG = {
       song.ensurePlaying(600, true);
     }
   }
-  window.addEventListener("pointerdown", handleFirstGesture, { capture: true });
-  window.addEventListener("keydown", handleFirstGesture, { capture: true });
+  for (const evt of FIRST_GESTURE_EVENTS) {
+    window.addEventListener(evt, handleFirstGesture, { capture: true });
+  }
 
   // ---------------------------------------------------------
   // Mic Detector Setup
