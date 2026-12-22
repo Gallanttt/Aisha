@@ -469,7 +469,8 @@ const CONFIG = {
       this.playing = false;
       this.wantsToPlay = false;
       this.suspendReasons = new Set();
-      this.pendingGesturePlay = false;
+      this.startedByGesture = false;
+      this.onStateChange = null;
       this.currentLevel = 0;
       this.targetLevel = 0.85;
       this.fadeRaf = null;
@@ -480,24 +481,35 @@ const CONFIG = {
           this.el.setAttribute("src", CONFIG.files.song);
         }
         this.el.addEventListener("playing", () => {
-          this.pendingGesturePlay = false;
           if (!this.wantsToPlay || this.suspendReasons.size > 0) {
             try { this.el.pause(); } catch (_) {}
             this.playing = false;
+            this.startedByGesture = false;
+            if (this.onStateChange) this.onStateChange();
             return;
           }
           this.playing = true;
+          if (!this.muted && this.currentLevel < 0.25 && this.fadeRaf === null) {
+            this.applyVolume(this.targetLevel);
+          }
+          if (this.onStateChange) this.onStateChange();
+        });
+        this.el.addEventListener("pause", () => {
+          this.playing = false;
+          this.startedByGesture = false;
+          if (this.onStateChange) this.onStateChange();
         });
         this.el.addEventListener("error", () => {
           this.available = false;
           this.playing = false;
-          this.pendingGesturePlay = false;
+          this.startedByGesture = false;
+          if (this.onStateChange) this.onStateChange();
         });
       }
     }
 
     isActive() {
-      return Boolean(this.available && this.playing && this.el && !this.el.paused && this.suspendReasons.size === 0);
+      return Boolean(this.available && this.el && !this.el.paused && this.suspendReasons.size === 0);
     }
 
     isAudiblyReady() {
@@ -551,25 +563,23 @@ const CONFIG = {
       this.audioEngine.stopGentleMelody();
       if (!this.available || !this.el || this.el.error) {
         if (onFallback) onFallback();
+        if (this.onStateChange) this.onStateChange();
         return;
       }
 
-      if (this.playing && !this.el.paused) {
+      if (!this.el.paused && (!fromGesture || this.startedByGesture)) {
         if (this.fadeRaf === null && this.currentLevel < this.targetLevel) {
           this.fadeTo(this.targetLevel, Math.min(400, durationMs || 400));
         }
         if (onStarted) onStarted();
+        if (this.onStateChange) this.onStateChange();
         return;
       }
 
-      // Avoid interrupting an in-flight buffered play() triggered by a preceding pointerdown/touchend
-      if (this.pendingGesturePlay && !resetTime) {
-        if (onStarted) onStarted();
-        return;
-      }
-
-      if (this.currentLevel <= 0) {
-        this.applyVolume(0);
+      if (durationMs > 0) {
+        this.applyVolume(Math.max(0.35, this.currentLevel));
+      } else {
+        this.applyVolume(this.targetLevel);
       }
       if (resetTime) {
         try {
@@ -579,12 +589,13 @@ const CONFIG = {
 
       let fellBack = false;
       const handleFail = () => {
-        if (fromGesture) this.pendingGesturePlay = false;
         if (fellBack) return;
         fellBack = true;
         if (this.el.paused) {
           this.playing = false;
+          this.startedByGesture = false;
           if (onFallback) onFallback();
+          if (this.onStateChange) this.onStateChange();
         }
       };
 
@@ -594,35 +605,39 @@ const CONFIG = {
       };
       this.el.addEventListener("error", onErrOnce, { once: true });
 
-      if (fromGesture) this.pendingGesturePlay = true;
+      if (fromGesture) this.startedByGesture = true;
       try {
         const p = this.el.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
             this.el.removeEventListener("error", onErrOnce);
-            if (fromGesture) this.pendingGesturePlay = false;
             if (!this.wantsToPlay || this.suspendReasons.size > 0) {
               try { this.el.pause(); } catch (_) {}
               this.playing = false;
+              this.startedByGesture = false;
+              if (this.onStateChange) this.onStateChange();
               return;
             }
             this.playing = true;
-            this.fadeTo(this.targetLevel, durationMs);
+            this.fadeTo(this.targetLevel, Math.min(durationMs || 400, 600));
             if (onStarted) onStarted();
+            if (this.onStateChange) this.onStateChange();
           }).catch(() => {
             this.el.removeEventListener("error", onErrOnce);
             handleFail();
           });
         } else {
-          if (fromGesture) this.pendingGesturePlay = false;
           if (!this.wantsToPlay || this.suspendReasons.size > 0) {
             try { this.el.pause(); } catch (_) {}
             this.playing = false;
+            this.startedByGesture = false;
+            if (this.onStateChange) this.onStateChange();
             return;
           }
           this.playing = true;
-          this.fadeTo(this.targetLevel, durationMs);
+          this.fadeTo(this.targetLevel, Math.min(durationMs || 400, 600));
           if (onStarted) onStarted();
+          if (this.onStateChange) this.onStateChange();
         }
       } catch (_) {
         this.el.removeEventListener("error", onErrOnce);
@@ -638,19 +653,22 @@ const CONFIG = {
 
     suspend(reason, fadeOutMs = 150) {
       this.suspendReasons.add(reason);
-      this.pendingGesturePlay = false;
       this.cancelFade();
       if (!this.el) return;
       if (!this.playing || this.el.paused || fadeOutMs <= 0) {
         this.applyVolume(0);
         try { this.el.pause(); } catch (_) {}
         this.playing = false;
+        this.startedByGesture = false;
+        if (this.onStateChange) this.onStateChange();
         return;
       }
       this.fadeTo(0, fadeOutMs, () => {
         if (this.suspendReasons.size > 0) {
           try { this.el.pause(); } catch (_) {}
           this.playing = false;
+          this.startedByGesture = false;
+          if (this.onStateChange) this.onStateChange();
         }
       });
     }
@@ -668,11 +686,12 @@ const CONFIG = {
 
     fadeOutAndStop(durationMs = 1200) {
       this.wantsToPlay = false;
-      this.pendingGesturePlay = false;
+      this.startedByGesture = false;
       if (!this.playing || !this.el) {
         this.cancelFade();
         this.applyVolume(0);
         this.playing = false;
+        if (this.onStateChange) this.onStateChange();
         return;
       }
       this.fadeTo(0, durationMs, () => {
@@ -681,6 +700,8 @@ const CONFIG = {
           this.el.currentTime = 0;
         } catch (_) {}
         this.playing = false;
+        this.startedByGesture = false;
+        if (this.onStateChange) this.onStateChange();
       });
     }
   }
@@ -1832,6 +1853,7 @@ const CONFIG = {
     titleDialogText: $("title-dialog-text"),
     titleDialogCursor: $("title-dialog-cursor"),
     btnStart: $("btn-start"),
+    audioUnlockHint: $("audio-unlock-hint"),
     micPromptView: $("mic-prompt-view"),
     micPromptText: $("mic-prompt-text"),
     micPromptCursor: $("mic-prompt-cursor"),
@@ -1955,6 +1977,7 @@ const CONFIG = {
 
   const audio = new AudioEngine();
   const song = new SongPlayer(dom.photoSong, audio);
+  song.onStateChange = syncAudioHint;
   const typer = new Typewriter(audio);
   const particles = new OverlayParticles(dom.confettiCanvas);
 
@@ -2055,6 +2078,11 @@ const CONFIG = {
     }
   }
 
+  function syncAudioHint() {
+    if (!dom.audioUnlockHint) return;
+    dom.audioUnlockHint.hidden = state.screen !== "title" || audio.muted || song.isActive() || !song.available;
+  }
+
   function clearCelebrationMusicTimer() {
     if (state.celebrationMusicTimerId !== null) {
       window.clearTimeout(state.celebrationMusicTimerId);
@@ -2070,7 +2098,7 @@ const CONFIG = {
     }
   }
 
-  const FIRST_GESTURE_EVENTS = ["pointerdown", "touchend", "click", "keydown"];
+  const FIRST_GESTURE_EVENTS = ["click", "touchend", "keydown"];
   function handleFirstGesture(ev) {
     if (song.isAudiblyReady()) {
       for (const evt of FIRST_GESTURE_EVENTS) {
@@ -2191,6 +2219,7 @@ const CONFIG = {
     if (!audio.muted) {
       song.ensurePlaying(fadeOutMusic ? 600 : 800, Boolean(fadeOutMusic));
     }
+    syncAudioHint();
 
     try { dom.surpriseVideo.pause(); dom.surpriseVideo.currentTime = 0; } catch (_) {}
 
@@ -2571,6 +2600,7 @@ const CONFIG = {
       audio.playSelect();
       song.ensurePlaying(600, true);
     }
+    syncAudioHint();
   });
 
   dom.btnStart.addEventListener("click", () => {

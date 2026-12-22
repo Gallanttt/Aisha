@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261222-3" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -51,6 +51,10 @@
         <button type="button" id="btn-start" class="pixel-btn pixel-btn--primary pixel-btn--block">
           ▶ START
         </button>
+
+        <p class="tap-hint tap-hint--subtle" id="audio-unlock-hint" hidden>
+          ♪ Ketuk layar atau tekan START untuk memutar lagu
+        </p>
       </div>
 
       <div id="mic-prompt-view" class="panel-stack" hidden>
@@ -330,6 +334,6 @@
     </footer>
   </main>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261222-3"></script>
 </body>
 </html>
