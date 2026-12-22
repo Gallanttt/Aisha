@@ -13,7 +13,7 @@ Web app **pixel art 16-bit** berbasis **HTML, CSS, dan JavaScript murni** (tanpa
 Letakkan file media berikut **dalam satu folder yang sama dengan `index.html`** (misalnya di `D:\Project\Aisha\`):
 
 - `video.mp4` — Video kejutan ulang tahun untuk Aisha *(disarankan format MP4 H.264 + audio AAC agar mulus di iPhone Safari & Chrome Android)*.
-- `ibu1.jpg`, `ibu2.jpg`, `ibu3.jpg` — Foto kenangan Ibu bersama Gallant *(tetap tampil tajam dalam bingkai polaroid)*.
+- `ibu1.jpg` sampai `ibu10.jpg` — Foto kenangan Ibu bersama Gallant (kapasitas 10 foto, tetap tampil tajam dalam bingkai polaroid).
 - `lagu.mp3` — Lagu latar saat layar foto polaroid & buket diputar *(otomatis fallback ke melodi lembut chiptune jika file tidak ada)*.
 
 ## Mengubah Ucapan & Isi Surat

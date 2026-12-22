@@ -11,7 +11,7 @@
    di satu objek ini saja.
    Letakkan file lokal berikut satu folder dengan index.html
    (misalnya di D:\Project\Aisha\):
-   - video.mp4, ibu1.jpg, ibu2.jpg, ibu3.jpg, lagu.mp3
+   - video.mp4, ibu1.jpg–ibu10.jpg, lagu.mp3
    ========================================================== */
 const CONFIG = {
   files: {
@@ -22,7 +22,7 @@ const CONFIG = {
     hudLabel: "AISHA LV.12",
     footer: "DIBUAT DENGAN PENUH KASIH • EDISI KE-12",
     heading: "KUE ULANG TAHUN\nVIRTUAL",
-    greeting: "Hai Aisha! Ada kejutan buat kamu",
+    greeting: "Hayyy Alinnnnn! Ada kejutan buat kamu",
     startBtn: "START",
     micExplain: "Mikrofon dipakai supaya kamu bisa meniup 12 lilin kuenya secara langsung! Suaramu tidak direkam atau disimpan.",
     allowMicBtn: "IZINKAN MIKROFON",
@@ -36,8 +36,8 @@ const CONFIG = {
     celebrationBanner: "LEVEL 12 UNLOCKED!",
     celebrationDialog: "LEVEL 12 UNLOCKED! Selamat ulang tahun, Aisha!",
     seeSurpriseBtn: "Lihat Kejutan",
-    videoHeading: "PESAN SPESIAL\nUNTUK AISHA",
-    videoDialog: "Putar videonya ya, Aisha! Semoga hari ke-12 ini penuh tawa!",
+    videoHeading: "PESAN SPESIAL\nBUAT ALINNNN",
+    videoDialog: "Putar videonya ya, CIllllLL! Semoga hari ke-12 ini penuh tawa!",
     videoMissingDialog: "Letakkan file video.mp4 di folder yang sama dengan index.html, lalu ketuk Muat Ulang — atau lewati untuk lanjut.",
     videoDoneDialog: "Kejutan belum selesai! Ada Bonus Level rahasia yang menunggu.",
     skipVideoBtn: "LEWATI VIDEO >>",
@@ -47,10 +47,10 @@ const CONFIG = {
     hudLabel: "HARI IBU • 22 DES",
     footer: "DENGAN SEGENAP CINTA DARI GALLANT • 22 DESEMBER",
     secretHeading: "PESAN RAHASIA",
-    secretDialog: "Tunggu... ada satu pesan rahasia dari Gallant. Aisha, tolong serahkan HP ini ke Ibu ya.",
+    secretDialog: "Tunggu... ada satu pesan rahasia..... Adik, tolong kasih HP ini ke Ibu ya.",
     secretBtn: "Aku Ibu",
     gardenHeading: "TAMAN UNTUK IBU",
-    gardenIntro: "Selamat Hari Ibu, Bu! Ketuk tanah di taman senja ini untuk menanam 5 bunga dari Gallant.",
+    gardenIntro: "Selamat Hari Ibu, Bu! Ketuk tanah di taman senja ini untuk menanam 5 bunga.",
     gardenHint: "Ketuk tanah untuk menanam bunga!",
     flowerMessages: [
       "Bu, terima kasih sudah merawatku.",
@@ -61,7 +61,7 @@ const CONFIG = {
     ],
     nightDialog: "Lihat langit malamnya, Bu... Kunang-kunang berkumpul membentuk hati besar untuk Ibu.",
     openLetterBtn: "Buka Surat",
-    letterHeading: "SURAT DARI GALLANT",
+    letterHeading: "SURAT DARI AZIZZ",
     letterDate: "22 DESEMBER • HARI IBU",
     letterBody: [
       "Ibu tersayang,",
@@ -76,15 +76,22 @@ const CONFIG = {
       "Semoga Ibu selalu sehat, panjang umur, dan bahagia terus.",
       "",
       "Dengan penuh sayang,",
-      "— Gallant"
+      "—  :))"
     ].join("\n"),
     seePhotosBtn: "Lihat Kenangan",
     photosHeading: "KENANGAN BERSAMA IBU",
     photoAutoMs: 6000,
     photos: [
-      { src: "ibu1.jpg", caption: "Kenangan 1/3 — Momen paling hangat bersama Ibu" },
-      { src: "ibu2.jpg", caption: "Kenangan 2/3 — Senyum Ibu yang selalu menenangkan Gallant" },
-      { src: "ibu3.jpg", caption: "Kenangan 3/3 — Terima kasih sudah selalu ada untuk Gallant, Bu" }
+      { src: "ibu1.jpg", caption: "Kenangan 1/10 — Ketemu fotonyaa awodkoaskdokaosd" },
+      { src: "ibu2.jpg", caption: "Kenangan 2/10 — Senyum Ibu yang selalu menenangkan kamiiii" },
+      { src: "ibu3.jpg", caption: "Kenangan 3/10 — Terima kasih sudah selalu ada untuk kami semuaaa Bu" },
+      { src: "ibu4.jpg", caption: "Kenangan 4/10 — Pelukan dan kasih sayang Ibu tidak pernah ada habisnya" },
+      { src: "ibu5.jpg", caption: "Kenangan 5/10 — Setiap tawa bersama Ibu selalu jadi harta paling berharga" },
+      { src: "ibu6.jpg", caption: "Kenangan 6/10 — Langkah kecil yang selalu ditemani doa tulus Ibu" },
+      { src: "ibu7.jpg", caption: "Kenangan 7/10 — Rumah paling nyaman selalu ada di dekat Ibu" },
+      { src: "ibu8.jpg", caption: "Kenangan 8/10 — Terima kasih atas kesabaran Ibu yang luar biasa" },
+      { src: "ibu9.jpg", caption: "Kenangan 9/10 — Semoga Ibu selalu sehat dan bahagia setiap hari" },
+      { src: "ibu10.jpg", caption: "Kenangan 10/10 — Sayang Ibu selamanya, dari adikkkk sama mass" }
     ],
     photoHint: "Otomatis berganti tiap 6 detik • Ketuk foto untuk lanjut",
     songPlayingText: "Memutar lagu kenangan (lagu.mp3)...",
@@ -92,8 +99,8 @@ const CONFIG = {
     toBouquetBtn: "Lanjut",
     bouquetHeading: "UNTUK IBU TERHEBAT",
     achievementTitle: "ACHIEVEMENT UNLOCKED: Ibu Terhebat",
-    bouquetDialog: "Buket bunga ini spesial dari Gallant untuk Ibu. Terima kasih sudah menjadi Ibu terhebat di dunia!",
-    hugDialog: "Peluk paling erat dari Gallant! Selamat Hari Ibu, Bu. Sehat dan bahagia selalu ya!",
+    bouquetDialog: "Buket bunga ini spesial dari kami untuk Ibu. Terima kasih sudah menjadi Ibu terhebat di dunia!",
+    hugDialog: "Peluk jauhh paling erat dari! Selamat Hari Ibu, Bu. Sehat dan bahagia selalu ya!",
     hugBtn: "Terima pelukan",
     playAgainBtn: "Main Lagi"
   }
@@ -459,8 +466,10 @@ const CONFIG = {
       this.el = audioEl;
       this.audioEngine = audioEngine;
       this.available = true;
-      this.primed = false;
       this.playing = false;
+      this.wantsToPlay = false;
+      this.suspendReasons = new Set();
+      this.playToken = 0;
       this.gainNode = null;
       this.sourceNode = null;
       this.currentLevel = 0;
@@ -475,6 +484,14 @@ const CONFIG = {
           this.playing = false;
         });
       }
+    }
+
+    isActive() {
+      return Boolean(this.available && this.playing && this.el && !this.el.paused && this.suspendReasons.size === 0);
+    }
+
+    isAudiblyReady() {
+      return Boolean(this.isActive() && (!this.gainNode || (this.audioEngine.ctx && this.audioEngine.ctx.state === "running")));
     }
 
     setupWebAudioRouting() {
@@ -514,31 +531,6 @@ const CONFIG = {
       this.applyVolume(this.currentLevel);
     }
 
-    prime() {
-      if (this.primed || !this.available || !this.el) return;
-      this.setupWebAudioRouting();
-      const prevMuted = this.el.muted;
-      this.el.muted = true;
-      this.applyVolume(0);
-      try {
-        const p = this.el.play();
-        if (p && typeof p.then === "function") {
-          p.then(() => {
-            if (!this.playing) {
-              this.el.pause();
-              try { this.el.currentTime = 0; } catch (_) {}
-            }
-            this.el.muted = this.gainNode ? false : prevMuted;
-            this.primed = true;
-          }).catch(() => {
-            this.el.muted = prevMuted;
-          });
-        }
-      } catch (_) {
-        this.el.muted = prevMuted;
-      }
-    }
-
     cancelFade() {
       if (this.fadeRaf !== null) {
         window.cancelAnimationFrame(this.fadeRaf);
@@ -563,7 +555,11 @@ const CONFIG = {
       this.fadeRaf = window.requestAnimationFrame(step);
     }
 
-    playWithFadeIn(durationMs, onStarted, onFallback) {
+    playWithFadeIn(durationMs, onStarted, onFallback, options = {}) {
+      const { resetTime = false, fromGesture = true } = options;
+      this.wantsToPlay = true;
+      if (this.suspendReasons.size > 0) return;
+
       // Always stop gentle melody first so melodies never collide
       this.audioEngine.stopGentleMelody();
       if (!this.available || !this.el || this.el.error) {
@@ -571,24 +567,35 @@ const CONFIG = {
         return;
       }
 
-      if (this.playing) {
+      if (this.playing && !this.el.paused) {
+        if (fromGesture && this.audioEngine.ctx && this.audioEngine.ctx.state === "suspended") {
+          this.audioEngine.ctx.resume().catch(() => {});
+        }
+        if (this.fadeRaf === null && this.currentLevel < this.targetLevel) {
+          this.fadeTo(this.targetLevel, Math.min(400, durationMs || 400));
+        }
         if (onStarted) onStarted();
         return;
       }
 
-      this.setupWebAudioRouting();
-      if (this.audioEngine.ctx && this.audioEngine.ctx.state === "suspended") {
-        this.audioEngine.ctx.resume().catch(() => {});
+      if (fromGesture) {
+        this.setupWebAudioRouting();
+        if (this.audioEngine.ctx && this.audioEngine.ctx.state === "suspended") {
+          this.audioEngine.ctx.resume().catch(() => {});
+        }
       }
 
       this.applyVolume(0);
-      try {
-        this.el.currentTime = 0;
-      } catch (_) {}
+      if (resetTime) {
+        try {
+          this.el.currentTime = 0;
+        } catch (_) {}
+      }
 
+      const token = ++this.playToken;
       let fellBack = false;
       const handleFail = () => {
-        if (fellBack) return;
+        if (fellBack || token !== this.playToken) return;
         fellBack = true;
         this.playing = false;
         if (onFallback) onFallback();
@@ -605,9 +612,12 @@ const CONFIG = {
         if (p && typeof p.then === "function") {
           p.then(() => {
             this.el.removeEventListener("error", onErrOnce);
-            if (fellBack) return;
+            if (fellBack || token !== this.playToken || this.suspendReasons.size > 0) {
+              try { this.el.pause(); } catch (_) {}
+              this.playing = false;
+              return;
+            }
             this.playing = true;
-            this.primed = true;
             this.fadeTo(this.targetLevel, durationMs);
             if (onStarted) onStarted();
           }).catch(() => {
@@ -615,6 +625,11 @@ const CONFIG = {
             handleFail();
           });
         } else {
+          if (token !== this.playToken || this.suspendReasons.size > 0) {
+            try { this.el.pause(); } catch (_) {}
+            this.playing = false;
+            return;
+          }
           this.playing = true;
           this.fadeTo(this.targetLevel, durationMs);
           if (onStarted) onStarted();
@@ -625,7 +640,45 @@ const CONFIG = {
       }
     }
 
+    ensurePlaying(fadeInMs = 600, fromGesture = true) {
+      this.wantsToPlay = true;
+      if (this.suspendReasons.size > 0 || !this.available || !this.el) return;
+      this.playWithFadeIn(fadeInMs, null, null, { resetTime: false, fromGesture });
+    }
+
+    suspend(reason, fadeOutMs = 150) {
+      this.suspendReasons.add(reason);
+      this.playToken += 1;
+      this.cancelFade();
+      if (!this.el) return;
+      if (!this.playing || this.el.paused || fadeOutMs <= 0) {
+        this.applyVolume(0);
+        try { this.el.pause(); } catch (_) {}
+        this.playing = false;
+        return;
+      }
+      this.fadeTo(0, fadeOutMs, () => {
+        if (this.suspendReasons.size > 0) {
+          try { this.el.pause(); } catch (_) {}
+          this.playing = false;
+        }
+      });
+    }
+
+    resumeFrom(reason, fadeInMs = 800) {
+      this.suspendReasons.delete(reason);
+      if (this.suspendReasons.size === 0 && this.wantsToPlay) {
+        this.playWithFadeIn(fadeInMs, null, null, { resetTime: false, fromGesture: true });
+      }
+    }
+
+    clearSuspends() {
+      this.suspendReasons.clear();
+    }
+
     fadeOutAndStop(durationMs = 1200) {
+      this.wantsToPlay = false;
+      this.playToken += 1;
       if (!this.playing || !this.el) {
         this.cancelFade();
         this.applyVolume(0);
@@ -1860,7 +1913,8 @@ const CONFIG = {
     polaroidFallbackCanvas: $("polaroid-fallback-canvas"),
     polaroidFallbackMsg: $("polaroid-fallback-msg"),
     polaroidCaption: $("polaroid-caption"),
-    polaroidDots: Array.from(document.querySelectorAll("#polaroid-dots .pdot")),
+    polaroidDotsContainer: $("polaroid-dots"),
+    polaroidDots: [],
     photoHint: $("photo-hint"),
     songStatusText: $("song-status-text"),
     btnToBouquet: $("btn-to-bouquet"),
@@ -1896,6 +1950,15 @@ const CONFIG = {
   dom.photosHeading.textContent = CONFIG.bonus.photosHeading;
   dom.photoHint.textContent = CONFIG.bonus.photoHint;
   dom.btnToBouquet.textContent = "▶ " + CONFIG.bonus.toBouquetBtn;
+  if (dom.polaroidDotsContainer) {
+    dom.polaroidDotsContainer.innerHTML = "";
+    dom.polaroidDots = CONFIG.bonus.photos.map((_, idx) => {
+      const dot = document.createElement("span");
+      dot.className = "pdot" + (idx === 0 ? " is-active" : "");
+      dom.polaroidDotsContainer.appendChild(dot);
+      return dot;
+    });
+  }
   dom.achievementText.textContent = CONFIG.bonus.achievementTitle;
   dom.btnHug.textContent = "▶ " + CONFIG.bonus.hugBtn;
   dom.btnPlayAgain.textContent = "▶ " + CONFIG.bonus.playAgainBtn;
@@ -1924,6 +1987,7 @@ const CONFIG = {
     photoIndex: 0,
     photoTimerId: null,
     photoFadeTimeoutId: null,
+    celebrationMusicTimerId: null,
     hugged: false,
 
     spriteTick: 0,
@@ -2001,11 +2065,37 @@ const CONFIG = {
     }
   }
 
+  function clearCelebrationMusicTimer() {
+    if (state.celebrationMusicTimerId !== null) {
+      window.clearTimeout(state.celebrationMusicTimerId);
+      state.celebrationMusicTimerId = null;
+    }
+  }
+
   // Unlock both Web Audio & lagu.mp3 on very first user gesture on HP
   function unlockAllAudio() {
     audio.unlock();
-    song.prime();
+    if (!audio.muted) {
+      song.ensurePlaying(600, true);
+    }
   }
+
+  function handleFirstGesture(ev) {
+    if (song.isAudiblyReady()) {
+      window.removeEventListener("pointerdown", handleFirstGesture, { capture: true });
+      window.removeEventListener("keydown", handleFirstGesture, { capture: true });
+      return;
+    }
+    if (ev.target && typeof ev.target.closest === "function" && ev.target.closest("#btn-mute")) {
+      return;
+    }
+    audio.unlock();
+    if (!audio.muted && song.suspendReasons.size === 0) {
+      song.ensurePlaying(600, true);
+    }
+  }
+  window.addEventListener("pointerdown", handleFirstGesture, { capture: true });
+  window.addEventListener("keydown", handleFirstGesture, { capture: true });
 
   // ---------------------------------------------------------
   // Mic Detector Setup
@@ -2067,6 +2157,7 @@ const CONFIG = {
 
   function enterTapOnlyMode(reason) {
     mic.stop();
+    song.resumeFrom("mic", 600);
     state.tapEnabled = true;
     state.blowVisualLevel = 0;
     dom.calibrationMeter.hidden = true;
@@ -2099,14 +2190,13 @@ const CONFIG = {
     mic.stop();
     particles.stop();
     clearBonusTimers();
+    clearCelebrationMusicTimer();
     typer.cancelAll();
 
-    if (fadeOutMusic) {
-      song.fadeOutAndStop(1200);
-      audio.fadeOutGentleMelody(900);
-    } else {
-      song.fadeOutAndStop(0);
-      audio.stopGentleMelody();
+    audio.stopGentleMelody();
+    song.clearSuspends();
+    if (!audio.muted) {
+      song.ensurePlaying(fadeOutMusic ? 600 : 800, Boolean(fadeOutMusic));
     }
 
     try { dom.surpriseVideo.pause(); dom.surpriseVideo.currentTime = 0; } catch (_) {}
@@ -2149,6 +2239,13 @@ const CONFIG = {
 
   function enterCelebrationScreen() {
     mic.stop();
+    if (song.suspendReasons.has("mic")) {
+      clearCelebrationMusicTimer();
+      state.celebrationMusicTimerId = window.setTimeout(() => {
+        state.celebrationMusicTimerId = null;
+        song.resumeFrom("mic", 1000);
+      }, 2200);
+    }
     state.screen = "celebration";
     state.tapEnabled = false;
     state.blowVisualLevel = 0;
@@ -2169,7 +2266,10 @@ const CONFIG = {
   function enterVideoScreen() {
     mic.stop();
     particles.stop();
-    unlockAllAudio();
+    clearCelebrationMusicTimer();
+    song.suspendReasons.delete("mic");
+    song.suspend("video", 300);
+    audio.unlock();
     audio.playTvOn();
 
     state.screen = "video";
@@ -2187,6 +2287,7 @@ const CONFIG = {
     if (state.videoUnlockedBonus) return;
     state.videoUnlockedBonus = true;
     try { dom.surpriseVideo.pause(); } catch (_) {}
+    song.resumeFrom("video", 800);
     dom.btnSkipVideo.hidden = true;
     dom.btnBonusLevel.hidden = false;
     audio.playSparkle();
@@ -2222,7 +2323,10 @@ const CONFIG = {
     mic.stop();
     particles.stop();
     clearBonusTimers();
+    clearCelebrationMusicTimer();
     try { dom.surpriseVideo.pause(); } catch (_) {}
+    song.suspendReasons.delete("mic");
+    song.resumeFrom("video", 800);
     unlockAllAudio();
     audio.playSecretChime();
 
@@ -2285,7 +2389,7 @@ const CONFIG = {
       state.nightPhase = 2;
       state.fireflies = createFireflies(false);
       audio.playFireflyMagic();
-      audio.startGentleMelody();
+      if (!song.isActive()) audio.startGentleMelody();
       dom.btnOpenLetter.hidden = false;
       typer.type(dom.gardenDialogText, dom.gardenDialogCursor, CONFIG.bonus.nightDialog, 26);
       renderScene();
@@ -2296,7 +2400,7 @@ const CONFIG = {
     clearBonusTimers();
     audio.unlock();
     audio.playEnvelopeOpen();
-    if (!audio.melodyActive) audio.startGentleMelody();
+    if (!audio.melodyActive && !song.isActive()) audio.startGentleMelody();
 
     state.screen = "letter";
     state.envelopeFrame = 0;
@@ -2309,7 +2413,9 @@ const CONFIG = {
 
   function enterPhotosScreen() {
     clearBonusTimers();
-    unlockAllAudio();
+    clearCelebrationMusicTimer();
+    song.clearSuspends();
+    audio.unlock();
     // Stop gentle chiptune melody BEFORE starting lagu.mp3 so they never collide!
     audio.stopGentleMelody();
 
@@ -2319,15 +2425,19 @@ const CONFIG = {
     displayPhoto(0, false);
 
     dom.songStatusText.textContent = CONFIG.bonus.songPlayingText;
+    if (song.isActive()) {
+      return;
+    }
     song.playWithFadeIn(
-      2000,
+      1200,
       () => {
         if (state.screen === "photos") dom.songStatusText.textContent = CONFIG.bonus.songPlayingText;
       },
       () => {
         if (state.screen === "photos") dom.songStatusText.textContent = CONFIG.bonus.songFallbackText;
         audio.startGentleMelody();
-      }
+      },
+      { resetTime: false, fromGesture: true }
     );
   }
 
@@ -2348,11 +2458,8 @@ const CONFIG = {
 
       state.photoTimerId = window.setTimeout(() => {
         if (state.screen !== "photos") return;
-        if (state.photoIndex < photos.length - 1) {
-          displayPhoto(state.photoIndex + 1, true);
-        } else {
-          enterBouquetScreen();
-        }
+        const nextIdx = (state.photoIndex + 1) % photos.length;
+        displayPhoto(nextIdx, true);
       }, CONFIG.bonus.photoAutoMs);
     };
 
@@ -2366,11 +2473,8 @@ const CONFIG = {
 
   function advancePhotoManually() {
     if (state.screen !== "photos") return;
-    if (state.photoIndex < CONFIG.bonus.photos.length - 1) {
-      displayPhoto(state.photoIndex + 1, true);
-    } else {
-      enterBouquetScreen();
-    }
+    const nextIdx = (state.photoIndex + 1) % CONFIG.bonus.photos.length;
+    displayPhoto(nextIdx, true);
   }
 
   function enterBouquetScreen() {
@@ -2462,7 +2566,7 @@ const CONFIG = {
   // Event Handlers
   // ---------------------------------------------------------
   dom.btnMute.addEventListener("click", () => {
-    unlockAllAudio();
+    audio.unlock();
     const muted = !audio.muted;
     audio.setMuted(muted);
     song.setMuted(muted);
@@ -2470,7 +2574,10 @@ const CONFIG = {
     dom.btnMute.classList.toggle("is-muted", muted);
     dom.muteLabel.textContent = muted ? "BISU" : "SUARA";
     drawMuteIcon(dom.muteIconCanvas, muted);
-    if (!muted) audio.playSelect();
+    if (!muted) {
+      audio.playSelect();
+      song.ensurePlaying(600, true);
+    }
   });
 
   dom.btnStart.addEventListener("click", () => {
@@ -2482,7 +2589,8 @@ const CONFIG = {
   });
 
   dom.btnAllowMic.addEventListener("click", async () => {
-    unlockAllAudio();
+    audio.unlock();
+    song.suspend("mic", 120);
     prepareCakeScreen();
     await mic.start();
   });
@@ -2531,6 +2639,9 @@ const CONFIG = {
 
   dom.btnSeeSurprise.addEventListener("click", enterVideoScreen);
   dom.btnSkipVideo.addEventListener("click", unlockBonusButton);
+  dom.surpriseVideo.addEventListener("play", () => {
+    song.suspend("video", 200);
+  });
   dom.surpriseVideo.addEventListener("ended", unlockBonusButton);
   dom.surpriseVideo.addEventListener("error", showVideoError);
   dom.surpriseVideo.addEventListener("loadeddata", () => {
@@ -2586,6 +2697,7 @@ const CONFIG = {
   window.addEventListener("beforeunload", () => {
     mic.stop();
     audio.stopGentleMelody();
+    song.fadeOutAndStop(0);
   });
 
   // Boot

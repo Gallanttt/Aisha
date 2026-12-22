@@ -823,7 +823,9 @@ body.is-dark-theme #scene-canvas {
 
 .polaroid-dots {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
 }
 
 .pdot {
